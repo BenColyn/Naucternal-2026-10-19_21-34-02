@@ -6,8 +6,10 @@ public class McPlaceholderSwim : MonoBehaviour
     [SerializeField] private InputActionAsset inputActions;
     [SerializeField] private SpriteRenderer visual;
 
-    [Tooltip("Swim speed of the placeholder in units per second.")]
+    [Tooltip("Swim speed of the placeholder in world units per second.")]
     [SerializeField] private float swimSpeed = 4f;
+
+    public float SwimSpeed => swimSpeed;
 
     [Tooltip("Optional camera that stays on this placeholder during the underwater test.")]
     [SerializeField] private Camera followCamera;
