@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cbca2385013e6e4fa30b497dc0afc23, type: 3}
   m_Name: Room-Treasur
   m_EditorClassIdentifier: Assembly-CSharp::RoomTypeSO
-  roomTypeName: Normal Room
-  category: 1
-  gizmoColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+  roomTypeName: Treasure Room
+  category: 2
+  gizmoColor: {r: 1, g: 0.9982917, b: 0.19999999, a: 1}
   roomPrefabs: []
-  minSize: {x: 2, y: 2}
+  minSize: {x: 3, y: 3}
   maxSize: {x: 4, y: 4}
   spawnWeight: 10
-  minDistanceFromStart: 0
-  maxInstances: -1
+  minDistanceFromStart: 4
+  maxInstances: 5
   allowInGridWalk: 1

@@ -20,5 +20,5 @@ MonoBehaviour:
   maxSize: {x: 4, y: 4}
   spawnWeight: 10
   minDistanceFromStart: 0
-  maxInstances: -1
+  maxInstances: 65
   allowInGridWalk: 1
