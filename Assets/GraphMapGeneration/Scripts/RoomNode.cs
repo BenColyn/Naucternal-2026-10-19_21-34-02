@@ -9,6 +9,8 @@ public class RoomNode
     public RoomType type;
     public Vector2Int size; // Z.B. (2,2) für klein, (4,3) für groß
     public Vector2 gridPosition; // Speichert die echte Raster-Koordinate
+    public RoomTypeSO roomProfile;
+    public GameObject prefabToSpawn;
 
     // Die Kanten: Welche Räume sind direkt mit diesem verbunden?
     public List<RoomNode> connectedRooms = new List<RoomNode>();
