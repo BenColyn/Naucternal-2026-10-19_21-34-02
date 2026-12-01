@@ -57,11 +57,13 @@ public class DistanceBasedValue : MonoBehaviour
         CurrentValue = Mathf.Lerp(valueAtMin, valueAtMax, curvedT);
 
         ApplyValue(CurrentValue);
+
+        Debug.Log($"Distanz: {distance:F2} | Wert: {CurrentValue:F2}");
     }
     private void ApplyValue(float value)
     {
         // Beispiel: Skalierung des Objekts anpassen
-        // transform.localScale = Vector3.one * value;
+        transform.localScale = Vector3.one * Mathf.Max(0.02f, value);
 
         // Beispiel: Sprite-Alpha anpassen (SpriteRenderer nötig)
         // spriteRenderer.color = new Color(color.r, color.g, color.b, value);
