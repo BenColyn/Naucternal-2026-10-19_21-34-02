@@ -1,6 +1,7 @@
 using Unity.Tutorials.Editor;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class DistanceBasedValue : MonoBehaviour
 {
@@ -14,9 +15,14 @@ public class DistanceBasedValue : MonoBehaviour
 
     [Header("Wertverlauf")]
     [SerializeField] private bool increaseWithDistance = true;
-    [SerializeField] private float valueAtMin = 0f;
-    [SerializeField] private float valueAtMax = 1f;
+    [SerializeField] private float minVolume = 0f;
+    [SerializeField] private float maxVolume = 1f;
+
     [SerializeField] private AnimationCurve curve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+    [Header ("Sound-Zielskript")]
+    //[SerializeField] private SoundSkript soundController;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private bool playIfNotPlaying = true;
 
     public float CurrentValue { get; private set; }
 
@@ -34,6 +40,14 @@ public class DistanceBasedValue : MonoBehaviour
                 Debug.LogWarning($"No GameObject with tag '{playerTag}' found in the scene.");
             }
         }
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                Debug.LogWarning("No SoundSkript component found on this GameObject.");
+            }
+        }
     }
 
     private void Update()
@@ -46,20 +60,29 @@ public class DistanceBasedValue : MonoBehaviour
         // Distanz in 0..1 umrechnen
         float t = Mathf.InverseLerp(minDistance, maxDistance, distance);
 
-        // Falls Wert mit größerer Distanz abnehmen soll, umkehren
+        // Bei Annäherung soll der Sound meist lauter werden -> 1f - t
         if (!increaseWithDistance)
         {
             t = 1f - t;
         }
-
-        // Kurve anwenden und Zielwert interpolieren
         float curvedT = curve.Evaluate(t);
-        CurrentValue = Mathf.Lerp(valueAtMin, valueAtMax, curvedT);
+        // Kurve anwenden und Zielwert interpolieren
+        float targetVolume = Mathf.Clamp01(Mathf.Lerp(minVolume, maxVolume, curvedT));
+        CurrentValue = targetVolume;
+        audioSource.enabled = true;
+        if (audioSource != null)
+        {
+            audioSource.volume = targetVolume;
+            
 
-        ApplyValue(CurrentValue);
 
-        Debug.Log($"Distanz: {distance:F2} | Wert: {CurrentValue:F2}");
+            if (playIfNotPlaying && audioSource.clip != null && !audioSource.isPlaying)
+            {
+                audioSource.Play();
+            }
+        }
     }
+
     private void ApplyValue(float value)
     {
         // Beispiel: Skalierung des Objekts anpassen
