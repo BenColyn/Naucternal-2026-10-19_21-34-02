@@ -24,6 +24,10 @@ public class DistanceBasedValue : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private bool playIfNotPlaying = true;
 
+    [Header("Stereo Pan (Links / Rechts)")]
+    [SerializeField] private float panRange = 8f;
+    [SerializeField] private bool invertPan = false;
+
     public float CurrentValue { get; private set; }
 
     private void Awake()
@@ -70,11 +74,19 @@ public class DistanceBasedValue : MonoBehaviour
         float targetVolume = Mathf.Clamp01(Mathf.Lerp(minVolume, maxVolume, curvedT));
         CurrentValue = targetVolume;
         audioSource.enabled = true;
-        if (audioSource != null)
+
+        // Links (-1) / Rechts (+1) anhand der horizontalen Position zum Spieler berechnen
+        float deltaX = transform.position.x - player.position.x;
+        float pan = Mathf.Clamp(deltaX / Mathf.Max(0.01f, panRange), -1f, 1f);
+        if (invertPan)
+        {
+            pan = -pan;
+        }
+
+        if (audioSource != null && audioSource.enabled && audioSource.gameObject.activeInHierarchy)
         {
             audioSource.volume = targetVolume;
-            
-
+            audioSource.panStereo = pan;
 
             if (playIfNotPlaying && audioSource.clip != null && !audioSource.isPlaying)
             {
