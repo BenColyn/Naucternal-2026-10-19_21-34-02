@@ -28,6 +28,14 @@ public class DistanceBasedValue : MonoBehaviour
     [SerializeField] private float panRange = 8f;
     [SerializeField] private bool invertPan = false;
 
+    [Header("Vertikale Ausrichtung (Oben / Unten via Pitch)")]
+    [SerializeField] private bool enableVerticalPitch = true;
+    [SerializeField] private float verticalRange = 6f;
+    [SerializeField] private float basePitch = 1f;
+    [SerializeField] private float pitchOffset = 0.25f; // z. B. 0.75f bis 1.25f
+    [SerializeField] private bool invertVertical = false;
+    [SerializeField] private AnimationCurve verticalCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+
     public float CurrentValue { get; private set; }
 
     private void Awake()
@@ -52,6 +60,32 @@ public class DistanceBasedValue : MonoBehaviour
                 Debug.LogWarning("No SoundSkript component found on this GameObject.");
             }
         }
+    }
+
+    private void UpdateVerticalPitch(AudioSource targetAudioSource)
+    {
+        if (!enableVerticalPitch || targetAudioSource == null || player == null)
+        {
+            return;
+        }
+
+        float deltaY = transform.position.y - player.position.y;
+        float safeRange = Mathf.Max(0.01f, verticalRange);
+
+        // Normiert auf [-1, 1]: positiv = Gegner über dem Spieler, negativ = darunter
+        float normalizedY = Mathf.Clamp(deltaY / safeRange, -1f, 1f);
+        if (invertVertical)
+        {
+            normalizedY = -normalizedY;
+        }
+
+        // Betrag über AnimationCurve formen, Vorzeichen für Oben/Unten erhalten
+        float sign = Mathf.Sign(normalizedY);
+        float shapedMagnitude = verticalCurve.Evaluate(Mathf.Abs(normalizedY));
+        float targetPitch = basePitch + sign * shapedMagnitude * pitchOffset;
+
+        // AudioSource.pitch bleibt in Unity positiv (z. B. > 0.01f)
+        targetAudioSource.pitch = Mathf.Max(0.01f, targetPitch);
     }
 
     private void Update()
@@ -93,7 +127,16 @@ public class DistanceBasedValue : MonoBehaviour
                 audioSource.Play();
             }
         }
+        UpdateVerticalPitch(audioSource);
+
+        if (playIfNotPlaying && !audioSource.isPlaying)
+        {
+            audioSource.Play();
+        }
     }
+
+
+    
 
     private void ApplyValue(float value)
     {
