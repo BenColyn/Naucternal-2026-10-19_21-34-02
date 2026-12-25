@@ -16,8 +16,8 @@ MonoBehaviour:
   category: 3
   gizmoColor: {r: 1, g: 0.21501179, b: 0.19999999, a: 1}
   roomPrefabs: []
-  minSize: {x: 2, y: 2}
-  maxSize: {x: 4, y: 4}
+  minSize: {x: 5, y: 5}
+  maxSize: {x: 5, y: 5}
   spawnWeight: 10
   minDistanceFromStart: 0
   maxInstances: 1

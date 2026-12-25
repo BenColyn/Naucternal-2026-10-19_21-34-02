@@ -178,6 +178,7 @@ public class GridWalkDungeonGenerator
 
         foreach (var typeSO in availableTypes)
         {
+            //Alle Bedingungen prüfen, ob der Raumtyp für den Generator genutzt werden kann
             if (typeSO == null || !typeSO.allowInGridWalk || typeSO.spawnWeight <= 0f)
                 continue;
 
@@ -191,10 +192,10 @@ public class GridWalkDungeonGenerator
             validCandidates.Add(typeSO);
             totalWeight += typeSO.spawnWeight;
         }
-
+        
         if (validCandidates.Count == 0 || totalWeight <= 0f)
             return null;
-
+        // Zufällige Auswahl basierend auf Teilwahrscheinlichkeiten (spawnWeight)
         float roll = Random.Range(0f, totalWeight);
         float cumulative = 0f;
 

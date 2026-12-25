@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum RoomType { Start, Normal, Treasure, Boss }
+public enum RoomType { Start, Normal, Treasure, Boss, Groß }
 
 public class RoomNode
 {

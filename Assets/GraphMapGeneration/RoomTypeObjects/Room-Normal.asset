@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTypeSO
   roomTypeName: Normal Room
   category: 1
-  gizmoColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+  gizmoColor: {r: 0.19999999, g: 0.5388117, b: 1, a: 1}
   roomPrefabs: []
   minSize: {x: 2, y: 2}
   maxSize: {x: 4, y: 4}

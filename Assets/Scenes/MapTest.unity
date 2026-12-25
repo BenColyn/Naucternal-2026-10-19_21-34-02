@@ -351,6 +351,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d4cc08d2cb28f234abc8ace9b0afd8e2, type: 2}
   - {fileID: 11400000, guid: 71c831e43d8cd884ba81933ff1229136, type: 2}
   - {fileID: 11400000, guid: ce91e5fdc2cfd824884276252648063b, type: 2}
+  - {fileID: 11400000, guid: f40717c2f72d4394995ae397697eee50, type: 2}
   bossRoomType: {fileID: 0}
 --- !u!4 &1985830445
 Transform:
